@@ -58,7 +58,7 @@ black = "^26.10.1"
 isort = "^9.0.2"
 mypy = "^2.4.0"
 ruff = "^0.17.6"
-packaging = "^26.3"
+packaging = "^26.4"
 pyyaml = { version = "!=5.4.0,!=5.4.1,!=6.0.0" }
 
 [tool.poetry.group.test.dependencies]
