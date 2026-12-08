@@ -2389,14 +2389,14 @@ urllib3 = ">=2"
 
 [[package]]
 name = "types-tqdm"
-version = "4.70.0.20261122"
+version = "4.70.0.20261204"
 description = "Typing stubs for tqdm"
 optional = false
 python-versions = ">=3.10"
 groups = ["typing"]
 files = [
-    {file = "types_tqdm-4.70.0.20261122-py3-none-any.whl", hash = "sha256:a8e81a67368e5c03eb5e20dfbdd27162cfc0fcfbb0951a8a05357a895deeba74"},
-    {file = "types_tqdm-4.70.0.20261122.tar.gz", hash = "sha256:f2c4ac5e043ee54d73cd1abc3f111dc7a2ab9ee717eb593b8e7330c326c3e61a"},
+    {file = "types_tqdm-4.70.0.20261204-py3-none-any.whl", hash = "sha256:fff519ad3719e74259d63f41236b80505fa12c8dc28f2f0bcf70b5a30f55197e"},
+    {file = "types_tqdm-4.70.0.20261204.tar.gz", hash = "sha256:47a361193c5bfa04c1963e3432d3d0a61fe986f41945f79a509da0ce096b4b8e"},
 ]
 
 [package.extras]
@@ -2628,4 +2628,4 @@ docs = []
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11.5"
-content-hash = "c2a6b1e5f2796a56e9b213be86d86a97d6dbce1aa3c18a6b54345e58fc4844b9"
+content-hash = "cae306ec4ad6a9df3f9c73c84f203f8f3fb05267b00b57ff0ca983cfb7b14d8a"
