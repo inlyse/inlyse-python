@@ -1,13 +1,18 @@
-import { readFile } from 'node:fs/promises'
 import createAngularPreset from 'conventional-changelog-angular'
+import {
+  compareUrl,
+  each,
+  heading,
+  link,
+  list,
+  newline,
+  segments,
+  words
+} from '@conventional-changelog/template'
 
 // Subject of a dependabot commit eg.
 // "fix(deps): bump click from 8.4.2 to 8.5.0 (#19)"
 const BUMP_PATTERN = /^fix\(deps\): bump (\S+) from (\S+) to (\S+?)(?: \(#\d+\))?$/
-
-async function readTemplate(name) {
-  return readFile(new URL(name, import.meta.url), 'utf8')
-}
 
 function groupDependencyUpdates(group, ageByHash) {
   const remaining = []
@@ -36,18 +41,48 @@ function groupDependencyUpdates(group, ageByHash) {
   return { ...group, commits: remaining, dependencyUpdates }
 }
 
+function headerPartial(context) {
+  const { linkCompare, version, title, date } = context
+  const versionText = linkCompare ? link(version, compareUrl(context)) : version
+
+  return heading(2, words(versionText, title && `"${title}"`, date && `(${date})`))
+}
+
+function dependencyUpdatesPartial(dependencyUpdates) {
+  return segments(
+    dependencyUpdates?.length > 0 && heading(4, 'Dependency Updates'),
+    list(dependencyUpdates, (update) => `bump ${update.name} from ${update.from} to ${update.to}`)
+  )
+}
+
+function template(context) {
+  const { preamblePartial, commitPartial, footerPartial, commitGroups } = context
+
+  return segments(
+    headerPartial(context),
+    preamblePartial(context),
+    each(
+      commitGroups,
+      (group) =>
+        segments(
+          group.title && heading(3, group.title),
+          list(group.commits, (commit) => commitPartial(context, commit)),
+          dependencyUpdatesPartial(group.dependencyUpdates)
+        ),
+      newline(2)
+    ),
+    footerPartial(context)
+  )
+}
+
 export default async function createPreset() {
   const preset = await createAngularPreset()
-  const [mainTemplate, headerPartial] = await Promise.all([
-    readTemplate('./main.hbs'),
-    readTemplate('./header.hbs')
-  ])
 
   return {
     ...preset,
     writer: {
       ...preset.writer,
-      mainTemplate,
+      template,
       headerPartial,
       finalizeContext: (context, options, filteredCommits, keyCommit, commits) => {
         const ageByHash = new Map(commits.map((commit, index) => [commit.hash, index]))
